@@ -1,0 +1,288 @@
+/* ============ Events & leadership — compact, single-frame, tabbed ============ */
+.events-page {
+  padding-top: calc(var(--header-h) + clamp(0.75rem, 2vw, 1rem));
+  padding-bottom: clamp(0.75rem, 2vw, 1rem);
+  overflow: clip;
+}
+.events-page [hidden] { display: none !important; }
+
+/* ---- Small header: eyebrow + one short Anton line ---- */
+.events-head {
+  display: grid;
+  gap: 0.55rem;
+  padding-bottom: clamp(0.85rem, 2vw, 1.35rem);
+  border-bottom: 1px solid var(--line);
+}
+.events-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+}
+.events-head__meta .meta-tag { color: var(--cream-dim); font-size: 0.62rem; }
+.events-head__meta .meta-tag:first-child { color: var(--cream); }
+.events-head__title {
+  margin: 0;
+  max-width: 100%;
+  font-size: clamp(1.9rem, 4vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* ---- Segmented tab control ---- */
+.events-tabs {
+  display: inline-flex;
+  margin: clamp(0.5rem, 1.4vw, 0.7rem) 0;
+  border: 1px solid var(--line);
+  background: var(--surface-1);
+}
+.events-tab {
+  padding: 0.7rem clamp(1rem, 3vw, 1.9rem);
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.events-tab:last-child { border-right: 0; }
+.events-tab:hover:not([aria-pressed='true']) { background: var(--surface-3); color: var(--cream); }
+.events-tab[aria-pressed='true'] { background: var(--cream); color: var(--ink); font-weight: 700; }
+
+/* ---- EVENTS view: compact 2x2 grid of the four organized events ---- */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 1px;
+  list-style: none;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.events-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(0.85rem, 1.5vw, 1.15rem);
+  background: var(--surface-1);
+}
+.events-card:nth-child(2),
+.events-card:nth-child(3) { background: var(--surface-2); }
+.events-card:nth-child(4) { background: var(--surface-3); }
+
+/* A short accent stroke distinguishes each cell without adding imagery. */
+.events-card::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-bottom: 0.85rem;
+  background: var(--cream-dim);
+}
+.events-card:nth-child(1)::before,
+.events-card:nth-child(4)::before { width: 4rem; background: var(--cream); }
+
+.events-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.events-card__num {
+  font-family: var(--display);
+  font-size: 1.55rem;
+  line-height: 1;
+  color: var(--cream);
+}
+.events-card__type {
+  max-width: 70%;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--muted);
+}
+.events-card__name {
+  margin: 0.7rem 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+.events-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0.5rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.events-card__meta span:first-child { color: var(--cream-dim); }
+.events-card__meta span + span::before { content: '·'; margin-right: 1rem; color: var(--line); }
+.events-card__highlight {
+  margin: 0.7rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* Each event's own metrics, as small inline numerals — never a shared band. */
+.events-card__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 0.85rem 0 0;
+  padding: 0.7rem 0 0;
+  border-top: 1px solid var(--line-soft);
+}
+.events-card__metric { display: flex; align-items: baseline; gap: 0.45rem; }
+.events-card__metric dd {
+  order: 1;
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+}
+.events-card__metric dt {
+  order: 2;
+  font-family: var(--mono);
+  font-size: 0.57rem;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.events-card__contribution {
+  margin: auto 0 0;
+  padding-top: 0.8rem;
+  font-size: 0.73rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.events-card__contribution span {
+  margin-right: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  color: var(--cream-dim);
+}
+
+.events-note {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0.85rem 0 0;
+  font-size: 0.66rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.events-note span {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  color: var(--cream-dim);
+}
+
+/* ---- LEADERSHIP view: seven compact rows, kind shown as a mono label ---- */
+.roles-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.role-row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) 9rem;
+  gap: 0.3rem 1.25rem;
+  align-items: baseline;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.role-row__kind {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.role-row__kind::before { content: '·'; margin-right: 0.45rem; color: var(--cream-dim); }
+.role-row[data-kind='leadership'] .role-row__kind { color: var(--cream); }
+.role-row[data-kind='leadership'] .role-row__kind::before { color: var(--cream); }
+.role-row__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+  min-width: 0;
+}
+.role-row__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.role-row__org { font-size: 0.74rem; line-height: 1.4; color: var(--muted); }
+.role-row__period {
+  justify-self: end;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: var(--cream-dim);
+}
+.role-row__desc {
+  grid-column: 2 / -1;
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .events-grid { grid-template-columns: minmax(0, 1fr); }
+  .role-row { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  .role-row__period { grid-column: 2; justify-self: start; }
+  .role-row__desc { grid-column: 2; }
+}
+
+@media (max-width: 560px) {
+  .events-tabs { display: flex; width: 100%; }
+  .events-tab { flex: 1; padding-inline: 0.5rem; font-size: 0.62rem; letter-spacing: 0.08em; }
+  .events-card { padding: 1.1rem; }
+  .events-card__name { font-size: 1.7rem; }
+  .events-card__metrics { gap: 0.35rem 1rem; }
+  .events-card__metric dd { font-size: 1.2rem; }
+  .role-row { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .role-row__kind,
+  .role-row__period,
+  .role-row__desc { grid-column: 1; }
+  .role-row__period { justify-self: start; }
+}
+
+@media (max-width: 380px) {
+  .events-head__title { font-size: 1.9rem; }
+  .events-card__type { font-size: 0.55rem; }
+  .events-card__highlight { font-size: 0.76rem; }
+  .events-card__metric dt { font-size: 0.54rem; }
+}

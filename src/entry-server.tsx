@@ -1,6 +1,11 @@
 import { renderToString } from 'react-dom/server';
-import App from './App';
+import { StaticRouter } from 'react-router-dom/server';
+import { AppRoutes } from './App';
 
-export function renderApp(): string {
-  return renderToString(<App />);
+export function renderApp(url = '/'): string {
+  return renderToString(
+    <StaticRouter location={url}>
+      <AppRoutes />
+    </StaticRouter>,
+  );
 }

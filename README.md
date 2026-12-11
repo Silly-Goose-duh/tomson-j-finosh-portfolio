@@ -1,25 +1,71 @@
-# Silly Goose — Creative Portfolio
+# Tomson J. Finosh — Portfolio
 
-Live site: [tomson-j-finosh.vercel.app](https://tomson-j-finosh.vercel.app)
+A multi-page editorial portfolio for **Tomson J. Finosh — Brand Engineer, Engineer, Builder & Strategist**.
+Built with React 18, TypeScript, Vite, React Router, GSAP/ScrollTrigger, Lenis and a code-split
+Three.js hero scene. The near-black + warm cream `#E3E0B4` identity, Anton/Poppins/Inter type stack
+and grain texture are preserved from the previous portfolio and evolved into a routed site.
 
-A responsive, single-page creative portfolio built with React 18, TypeScript, Vite, GSAP/ScrollTrigger and Lenis. The project follows the supplied editorial black-and-cream brief and keeps the editable portfolio content in `src/content/content.ts`.
+All biographical facts, metrics, roles, projects, research, education, skills and certifications come
+from the supplied resume (`reports/resume-extracted.txt`). Public open-source entries come from
+verified GitHub repositories (`RESEARCH.md`). Nothing is invented.
+
+## Routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Single-frame hero — name, identity, voice, portrait, optional 3D |
+| `/about` | One frame: small header and three paragraphs |
+| `/projects` | Interactive circular panels with hover previews and click-to-expand |
+| `/projects/:slug` | Compact `makeyourpass`, `nyayaai`, `neuroad` case studies |
+| `/events` | Event/Leadership tabs; each event shows its own metrics |
+| `/research` | Two idea panels with in-frame expansion |
+| `/education` | Compact timeline with a separate Certifications tab |
+| `/skills` | One-frame evidence-based capability map |
+| `/contact` | One frame: email, phone, LinkedIn, GitHub, Instagram, PDF |
+
+Every route is prerendered to its own `dist/<route>/index.html` with per-route title, description,
+canonical URL and Person JSON-LD. `PUBLIC_SITE_URL` is configured for the live origin so sitemap and
+robots output are generated automatically.
 
 ## Run locally
 
-- `pnpm install`
-- `pnpm dev`
-- `pnpm build`
+- `npm install`
+- `npm run dev` (port 3000)
+- `npm run build` (typecheck + Vite build + prerender)
+- `npm run preview` (port 3000)
+- `node scripts/static-server.mjs` (serves prerendered routes correctly on port 3100)
 
-The development server listens on port 3000. Production builds prerender the content-bearing HTML and include Person structured data plus the public PNG share card. Set `PUBLIC_SITE_URL` to the verified public origin at build time to add canonical/`og:url` tags and absolute sitemap/robots entries; those origin-dependent addresses are omitted until a real public URL is configured.
+## Quality checks
+
+- `node scripts/qa.mjs` — 11-route smoke test, console errors, one `h1` per route, axe scans,
+  mobile overflow at 390px, mobile menu and desktop navigation.
+- `node scripts/spacing-check.mjs` — word/letter spacing, nav alignment, one-frame height and
+  hero-portrait centring at 1440×900.
+- `node scripts/transition-check.mjs` — cream wipe phases and route swap timing.
+- `node scripts/interaction-check.mjs` — hover previews, expansions, Escape handling and tabs.
+- `node scripts/screenshots.mjs` — desktop and mobile screenshots in `reports/screenshots/`.
+  Set `QA_BASE` to choose origin for all checks.
+- `node scripts/generate-pdf.mjs` — regenerates `public/portfolio.pdf` from a running site
+  (`PDF_URL` overrides the live default).
+
+Latest QA result: 11/11 routes HTTP 200, zero console errors, zero axe violations on scanned pages,
+no horizontal overflow at 390px, navigation and mobile menu verified.
 
 ## Deployment
 
-The GitHub repository is [Silly-Goose-duh/tomson-j-finosh-portfolio](https://github.com/Silly-Goose-duh/tomson-j-finosh-portfolio). Vercel project `tomson-j-finosh` builds the root directory using `npm ci` and `npm run build`, then publishes `dist/`, as configured in `vercel.json`.
+The Vercel CLI is not installed globally; use `npx vercel`. The project is already linked to
+`tomson-j-finosh`. After authenticating with `npx vercel login`:
 
-The complete page is also available as a multi-page PDF at [`/portfolio.pdf`](https://tomson-j-finosh.vercel.app/portfolio.pdf), with a download button in the contact section. Set the Vercel production environment variable `PUBLIC_SITE_URL` to `https://tomson-j-finosh.vercel.app` so the prerendered SEO metadata uses the live origin.
+```
+npx vercel --prod
+```
 
-## Personalise the content
+`vercel.json` uses `npm ci`, `npm run build` and `dist/`. A catch-all rewrite serves the app shell
+only when a prerendered route file is absent.
 
-Edit `src/content/content.ts` to update the name/brand wording, biography, verified links, repository selection, contact details, tools, approved recognition and portfolio images. Replace the specifically marked campaign, social, portrait and poster placeholders only with authentic material. The GitHub cards currently point to public repositories belonging to `Silly-Goose-duh`; their short descriptions are grounded in repository metadata.
+## Editing content
 
-The motion hook disables Lenis and scroll animation when `prefers-reduced-motion: reduce` is active. Fonts are bundled locally. `public/manus-routes.json` declares the one public route.
+`src/content/content.ts` is the single source of truth. `src/content/types.ts` defines its shape.
+Shared UI lives in `src/components/ui.tsx`; page-specific styles live beside each page in
+`src/styles/`. The Three.js scene is in `src/components/HeroScene.ts` and is dynamically imported,
+guarded by reduced-motion preference and WebGL availability, with a complete CSS-only fallback.

@@ -14,12 +14,13 @@ try {
   await page.waitForTimeout(2200);
   await page.emulateMedia({ media: 'screen' });
   await page.addStyleTag({ content: `
-    .preloader, .site-header, .skip-link { display: none !important; }
+    .intro-loader, .site-header, .skip-link, .hero-visual__toggle { display: none !important; }
+    body::before, .hero::after, .page-wipe { display: none !important; }
     *, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
     [data-reveal] { opacity: 1 !important; transform: none !important; }
     html, body { width: 1440px !important; min-width: 1440px !important; overflow: visible !important; }
   ` });
-  const pageHeight = 1080;
+  const pageHeight = 900;
   await page.pdf({
     path: output,
     printBackground: true,

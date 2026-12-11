@@ -1,20 +1,37 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
+
+  /* Brand core — preserved from the existing identity */
   --ink: #050505;
-  --ink-2: #141414;
   --cream: #e3e0b4;
-  --cream-2: #d4d0a0;
+  --cream-dim: #a9a67e;
   --paper: #f4f3e6;
+
+  /* Near-black surface ladder (Linear-style depth without shadows) */
+  --surface-1: #0a0a09;
+  --surface-2: #101010;
+  --surface-3: #171715;
+  --surface-4: #1e1e1b;
+
+  --line: rgba(227, 224, 180, 0.14);
+  --line-soft: rgba(255, 255, 255, 0.07);
+  --text: #ecead9;
+  --muted: #999684;
   --white: #fffefa;
-  --muted: #94917c;
-  --line-ink: rgba(5, 5, 5, .15);
-  --line-paper: rgba(244, 243, 230, .18);
+
   --display: 'Anton', Impact, sans-serif;
-  --body: 'Poppins', 'Inter Variable', sans-serif;
-  --text: 'Inter Variable', Arial, sans-serif;
+  --ui: 'Poppins', 'Inter Variable', sans-serif;
+  --body: 'Inter Variable', Arial, sans-serif;
+  --mono: 'Courier New', ui-monospace, monospace;
+
   --r-card: 2.5rem;
   --r-soft: 1.5rem;
+  --r-sm: 0.75rem;
+
   --space-x: clamp(1.25rem, 5vw, 5.5rem);
-  --space-y: clamp(4.75rem, 10vw, 9rem);
+  --space-y: clamp(4.5rem, 9vw, 8rem);
+  --header-h: 4.5rem;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --scroll-progress: 0%;
 }

@@ -1,32 +1,107 @@
-export interface ExternalLink {
+export type LinkKind = 'github' | 'live' | 'email' | 'phone' | 'linkedin' | 'instagram' | 'internal';
+
+export interface SiteLink {
   label: string;
   href: string;
-  kind?: 'github' | 'live' | 'contact';
-}
-
-export interface PortfolioProject {
-  id: string;
-  title: string;
-  eyebrow: string;
-  description: string;
-  tags: string[];
-  href: string;
-  visual: 'event' | 'writing' | 'campaign' | 'dashboard' | 'mobile';
+  kind?: LinkKind;
   note?: string;
-  linkLabel?: string;
-  live?: ExternalLink;
-  cover: { label: string; title: string; subtitle: string };
+  value?: string;
 }
 
-export interface PlaceholderProject {
-  id: string;
-  category: string;
+export interface Metric {
+  value: string;
+  label: string;
+  detail?: string;
+}
+
+export interface NavItem {
+  label: string;
+  to: string;
+  index: string;
+}
+
+export interface ProjectDetail {
+  slug: string;
   title: string;
-  prompt: string;
-  visual: 'poster' | 'photo' | 'social' | 'campaign' | 'research';
+  displayTitle: string;
+  category: string;
+  discipline: string;
+  status: string;
+  year: string;
+  summary: string;
+  context: string;
+  solution: string;
+  role: string;
+  stack: string[];
+  capabilities: string[];
+  architecture: { title: string; body: string; nodes: string[] };
+  notes?: string;
+  links: SiteLink[];
+  visual: 'events' | 'legal' | 'attention';
+  signature: string;
 }
 
-export interface PortfolioContent {
+export interface ArchiveProject {
+  slug: string;
+  title: string;
+  description: string;
+  stack: string;
+  href: string;
+  live?: string;
+}
+
+export interface LeadershipRole {
+  title: string;
+  organization: string;
+  period: string;
+  description: string;
+  kind: 'leadership' | 'community' | 'internship' | 'fellow' | 'member';
+}
+
+export interface OrganizedEvent {
+  id: string;
+  name: string;
+  type: string;
+  date: string;
+  scale: string;
+  description: string;
+  metrics: Metric[];
+  contribution: string;
+}
+
+export interface ResearchWork {
+  id: string;
+  title: string;
+  status: string;
+  abstract: string;
+  objective: string;
+  methodology: string;
+  contribution: string;
+  terms: string[];
+}
+
+export interface EducationItem {
+  qualification: string;
+  institution: string;
+  location: string;
+  period: string;
+  field?: string;
+}
+
+export interface Certification {
+  name: string;
+  issuer: string;
+}
+
+export interface SkillCategory {
+  id: string;
+  title: string;
+  index: string;
+  description: string;
+  skills: string[];
+}
+
+export interface SiteContent {
   seo: {
     title: string;
     description: string;
@@ -36,124 +111,142 @@ export interface PortfolioContent {
     siteUrl: string;
     ogImage: string;
   };
-  brand: { name: string; mark: string; descriptor: string; credit: string };
+  brand: {
+    name: string;
+    mark: string;
+    codename: string;
+    descriptor: string;
+    credit: string;
+  };
   navigation: {
     ariaLabel: string;
     skipLabel: string;
     menuLabel: string;
     closeLabel: string;
-    progressLabel: string;
-    links: { label: string; href: string }[];
+    homeLabel: string;
+    links: NavItem[];
   };
-  hero: {
+  identity: {
+    name: string;
+    shortName: string;
+    alias: string;
     title: string;
-    subtitle: string;
-    descriptor: string;
-    image: string;
-    imageAlt: string;
-    portraitLabel: string;
-    portraitPrompt: string;
-    issue: string;
-    scrollCue: string;
+    tagline: string;
+    pitch: string;
+    location: string;
+    email: string;
+    phone: string;
+    intro: string;
     availability: string;
-    workLink: string;
-    signature: string;
+    socials: SiteLink[];
   };
-  intro: {
-    heading: string;
-    greeting: string;
+  home: {
+    hero: {
+      index: string;
+      kicker: string;
+      name: string;
+      role: string;
+      statement: string;
+      description: string;
+      primary: SiteLink;
+      secondary: SiteLink;
+      visualLabel: string;
+      visualCaption: string;
+      dimensions: { label: string; title: string; body: string }[];
+      scrollLabel: string;
+    };
+    metricsIntro: string;
+    highlights: Metric[];
+    dimensionsIntro: string;
+    dimensions: { index: string; title: string; line: string; body: string; evidence: string[] }[];
+    featuredIntro: string;
+    featuredProjects: string[];
+    closing: { title: string; body: string; link: SiteLink };
+  };
+  about: {
     index: string;
-    firstName: string;
-    lastName: string;
-    aka: string;
-    label: string;
-    paragraphs: string[];
-    links: ExternalLink[];
+    eyebrow: string;
+    heading: string;
+    lead: string;
+    narrative: string[];
+    dimensions: { title: string; body: string }[];
+    facts: { label: string; value: string }[];
+    interests: string[];
+    closing: { title: string; body: string; link: SiteLink };
+  };
+  projects: {
+    index: string;
+    eyebrow: string;
+    heading: string;
+    lead: string;
+    featuredLabel: string;
+    archiveLabel: string;
+    archiveIntro: string;
+    note: string;
+    details: ProjectDetail[];
+    archive: ArchiveProject[];
+    cta: SiteLink;
+    closing: { title: string; body: string; link: SiteLink };
+  };
+  events: {
+    index: string;
+    eyebrow: string;
+    heading: string;
+    lead: string;
+    rolesLabel: string;
+    eventsLabel: string;
+    metricsLabel: string;
+    roles: LeadershipRole[];
+    organized: OrganizedEvent[];
+    summary: Metric[];
+    note: string;
+  };
+  research: {
+    index: string;
+    eyebrow: string;
+    heading: string;
+    lead: string;
+    works: ResearchWork[];
+    note: string;
+  };
+  education: {
+    index: string;
+    eyebrow: string;
+    heading: string;
+    lead: string;
+    timelineLabel: string;
+    certificationsLabel: string;
+    timeline: EducationItem[];
+    certifications: Certification[];
     note: string;
   };
   skills: {
-    heading: string;
     index: string;
-    label: string;
-    circleCaption: string;
-    note: string;
-    items: { name: string; detail: string; symbol: string }[];
-  };
-  toolsAndAwards: {
+    eyebrow: string;
     heading: string;
-    index: string;
-    cue: string;
-    toolsLabel: string;
-    toolsNote: string;
-    practiceLabel: string;
-    practiceAreas: string[];
-    technicalLabel: string;
-    technicalAreas: string[];
-    tools: string[];
-    awardsLabel: string;
-    awardsNote: string;
-    awardsPlaceholder: string;
-  };
-  campaigns: {
-    heading: string;
-    index: string;
-    statusLabel: string;
-    intro: string;
-    cards: PlaceholderProject[];
-    eventGroups: { title: string; eyebrow: string; items: { name: string; date: string; description: string }[] }[];
-    research: { title: string; description: string }[];
-  };
-  work: {
-    heading: string;
-    index: string;
-    statusLabel: string;
-    intro: string;
-    projects: PortfolioProject[];
-    videoPlaceholder: PlaceholderProject;
-    linkLabel: string;
-    sectionNote: string;
-  };
-  social: {
-    heading: string;
-    index: string;
-    statusLabel: string;
-    intro: string;
-    profiles: PlaceholderProject[];
-    note: string;
-    categories: string[];
-    openLabel: string;
-    closeLabel: string;
-    items: { id: string; category: string; title: string; subtitle: string; body: string; visual: 'photo' | 'research' | 'writing'; image?: string; href?: string; linkLabel?: string; status: string }[];
-    skillCards: { name: string; detail: string; symbol: string }[];
-  };
-  landing: {
-    heading: string;
-    index: string;
-    statusLabel: string;
-    linkLabel: string;
-    intro: string;
-    projects: PortfolioProject[];
-    poster: PlaceholderProject;
+    lead: string;
+    categories: SkillCategory[];
+    evidenceLabel: string;
+    evidenceNote: string;
+    evidenceTools: string[];
   };
   contact: {
-    heading: string;
     index: string;
-    message: string;
-    placeholderTitle: string;
-    placeholderCopy: string;
-    github: ExternalLink;
-    instagram: ExternalLink;
-    linkedin: ExternalLink;
-    pdf: { label: string; href: string };
-    footerNote: string;
-    topLabel: string;
-    email: string;
-    phone: string;
-    emailLabel: string;
-    copyLabel: string;
-    copiedLabel: string;
-    copyError: string;
+    eyebrow: string;
+    heading: string;
+    lead: string;
+    channels: SiteLink[];
+    note: string;
+    copyLabels: { copy: string; copied: string; error: string };
   };
-  motion: { pause: string; play: string; cursor: string };
-  accessibility: { externalLink: string; openGithub: string; scrollProgress: string };
+  footer: {
+    note: string;
+    topLabel: string;
+    copyright: string;
+  };
+  motion: {
+    toggleOn: string;
+    toggleOff: string;
+    loading: string;
+  };
 }
