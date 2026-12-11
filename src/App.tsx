@@ -112,7 +112,7 @@ function AnimatedRoutes() {
   );
 }
 
-/** Routed content, shared by the browser app and the static prerender. */
+/** Routed content for the SPA shell. */
 export function AppRoutes() {
   return (
     <>

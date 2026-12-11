@@ -23,17 +23,17 @@ verified GitHub repositories (`RESEARCH.md`). Nothing is invented.
 | `/skills` | One-frame evidence-based capability map |
 | `/contact` | One frame: email, phone, LinkedIn, GitHub, Instagram, PDF |
 
-Every route is prerendered to its own `dist/<route>/index.html` with per-route title, description,
-canonical URL and Person JSON-LD. `PUBLIC_SITE_URL` is configured for the live origin so sitemap and
-robots output are generated automatically.
+Every route is served by the Vite SPA shell; the client router renders the correct
+page for `/about`, `/projects`, etc. A catch-all rewrite in `vercel.json` sends all
+unmatched paths to `index.html` so deep links work on Vercel.
 
 ## Run locally
 
 - `npm install`
 - `npm run dev` (port 3000)
-- `npm run build` (typecheck + Vite build + prerender)
+- `npm run build` (typecheck + Vite build)
 - `npm run preview` (port 3000)
-- `node scripts/static-server.mjs` (serves prerendered routes correctly on port 3100)
+- `node scripts/static-server.mjs` (serves the SPA shell for all routes on port 3100)
 
 ## Quality checks
 
@@ -60,8 +60,7 @@ The Vercel CLI is not installed globally; use `npx vercel`. The project is alrea
 npx vercel --prod
 ```
 
-`vercel.json` uses `npm ci`, `npm run build` and `dist/`. A catch-all rewrite serves the app shell
-only when a prerendered route file is absent.
+`vercel.json` uses `npm ci`, `npm run build` and `dist/`. A catch-all rewrite serves the app shell for every route, so direct visits to `/about`, `/projects` etc. load the SPA and let the client router render the right page.
 
 ## Editing content
 
