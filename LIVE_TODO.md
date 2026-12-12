@@ -85,8 +85,8 @@ Updated continuously. `[x]` = done with evidence, `[~]` = in progress, `[ ]` = p
 - [x] Commit `ed78995` pushed to origin/main triggered a Vercel deployment via the GitHub app, but the new build did not go live: the live site still served the old single-page version and `/about` returned 404.
 - [x] Root cause: the per-route prerender step (`scripts/prerender.mjs`) failed on Vercel, so no per-route output was produced.
 - [x] Simplified deployment: removed `scripts/prerender.mjs` and its invocation from the build; `package.json` build is now `tsc --noEmit && vite build`. The SPA rewrite in `vercel.json` serves `index.html` for all routes, and the client router renders each page.
-- [~] Push of the simplification commit `809a5dd` — failed: GitHub unreachable from this environment at last check.
-- [ ] Verify live site after push: `/` shows the new one-frame hero; `/about`, `/projects`, etc. load the SPA shell and render the correct page client-side; no 404s.
+- [~] Push of the simplification commit `809a5dd` — initially failed (GitHub unreachable); later succeeded. `main` was pushed, and `master` was force-updated to the same tip (`1e6eeb1`) so the production branch carries the latest build.
+- [ ] Verify live site after push: `/` shows the new one-frame hero; `/about`, `/projects`, etc. load the SPA shell and render the correct page client-side; no 404s. (As of the last check the live domain still served the old prerendered build; the Vercel project's production branch/alias may need a manual check in the dashboard.)
 
 ## Notes
 - The model could not read PDF input; resume text was extracted programmatically and is preserved verbatim in `reports/resume-extracted.txt`.
