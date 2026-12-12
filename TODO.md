@@ -16,13 +16,13 @@ Each outcome retains the relevant PRD requirements. Status is updated only when 
 
 - [x] **Responsive design, accessibility and performance.** Use mobile-first breakpoints, single-column layouts below 768px and `100svh` for full-height sections. Provide semantic header/nav/main/section/footer landmarks, one meaningful Hero `h1`, visible keyboard focus rings, descriptive alt text for meaningful imagery and empty alt for decorative images. Navigation is keyboard reachable; skill explanations remain text. `prefers-reduced-motion` disables Lenis, looping artwork and reveal motion while retaining the content and controls. Avoid Three.js/heavy canvas. Production browser verification at 390px reports no horizontal overflow, nine sections, a working mobile menu and no page errors; axe-core reports zero violations. Final Lighthouse/Core Web Vitals targets should be measured again on the deployed origin.
 
-- [x] **Search and social metadata.** The initial document contains the full content-bearing page, a descriptive title and description, seven keywords, Open Graph/Twitter metadata, favicon, and Person JSON-LD using the verified GitHub identity. The one public route is declared in `/manus-routes.json` and synchronized with the current title. Canonical, `og:url`, `robots.txt`, and absolute sitemap entries are generated automatically by the production prerender when `PUBLIC_SITE_URL` is set; they stay origin-less until a verified deployment URL exists rather than guessing one.
+- [x] **Search and social metadata.** The initial document contains the full content-bearing page, a descriptive title and description, seven keywords, Open Graph/Twitter metadata, favicon, and Person JSON-LD using the verified GitHub identity. The one public route is declared in `/manus-routes.json` and synchronized with the current title. Canonical, `og:url`, `robots.txt`, and absolute sitemap entries are no longer generated (the per-route prerender was removed); route pages are served by the SPA rewrite in `vercel.json`.
 
 ## Verified handoff checks
 
 - `npm run typecheck` — passed.
-- `npm run build` — passed; Vite bundle and prerender completed.
-- Production preview — HTTP 200 with prerendered content, nine sections and JSON-LD.
+- `npm run build` — passed; Vite bundle completed (per-route prerender removed).
+- Production preview — HTTP 200 with the SPA shell; the client router renders the correct route content.
 - Playwright mobile smoke check — passed at 390px: no overflow, menu opens, mail action exists, portrait loads, all new projects/events/research/hobby content is present, no page errors.
 - axe-core accessibility scan — passed with zero violations.
 
@@ -32,4 +32,4 @@ Each outcome retains the relevant PRD requirements. Status is updated only when 
 - Event names and dates from the supplied PDF, along with the two research directions, are now represented in the Events section. Add photographs, hosting clips, references and longer case studies in `src/content/content.ts` as they become available.
 - Nyaya AI is included as an owner-supplied project with a pending public repository/case-study URL because no matching public repository was found under the supplied GitHub account.
 - Instagram is rendered as an explicit “handle to be added” contact slot until the exact public handle is supplied.
-- Set `PUBLIC_SITE_URL` at deployment to enable canonical, absolute sharing, robots and sitemap URLs.
+- Set `PUBLIC_SITE_URL` if the per-route prerender is ever reintroduced (canonical, absolute sharing, robots and sitemap URLs).

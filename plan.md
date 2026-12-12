@@ -47,7 +47,7 @@ One typed `PortfolioContent` object in `src/content/content.ts` owns copy, URLs,
 - `src/sections/IdentitySections.tsx`, `WorkSections.tsx` and `ContactSection.tsx` provide the nine semantic, data-driven sections.
 - `src/lib/useSiteMotion.ts` owns GSAP/ScrollTrigger lifecycle, reduced-motion behavior and the desktop-only Lenis sync.
 - `src/styles/` holds color/type tokens, global accessibility rules and responsive section/layout styling.
-- `src/entry-server.tsx` and `scripts/prerender.mjs` produce crawlable initial HTML plus escaped, content-derived metadata/Person JSON-LD. Production-origin metadata is conditional on a verified `PUBLIC_SITE_URL`.
+- `src/lib/pageMeta.ts` provides per-route meta (title/description). The per-route prerender was removed; `vercel.json` has a catch-all rewrite so the SPA shell serves every route and the client router renders the correct page.
 - `public/` contains the static route manifest, SVG logo/favicon and share-card artwork. The abstract hero and raster social-card images also have durable public CDN URLs. Robots and sitemap documents are generated only when a verified origin is available, leaving platform defaults intact otherwise.
 - `TODO.md` records the independently deliverable outcome criteria; `RESEARCH.md` preserves the public GitHub evidence behind repository cards.
 - `package.json`, `pnpm-lock.yaml` and the workspace policy pin the Node package toolchain and reviewed build-script permissions. The Vite project serves on the initialized port 3000.
