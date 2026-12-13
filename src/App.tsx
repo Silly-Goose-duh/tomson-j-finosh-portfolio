@@ -11,6 +11,7 @@ import {
 import { content } from './content/content';
 import { getPageMeta } from './lib/pageMeta';
 import { IntroLoader } from './components/IntroLoader';
+import { CustomCursor } from './components/CustomCursor';
 import { SiteHeader } from './components/SiteHeader';
 import { useSiteMotion } from './lib/useSiteMotion';
 import HomePage from './pages/HomePage';
@@ -28,6 +29,7 @@ function Shell() {
   return (
     <>
       <IntroLoader />
+      <CustomCursor />
       <a className="skip-link" href="#main">{content.navigation.skipLabel}</a>
       <SiteHeader />
       <main id="main">
@@ -69,13 +71,28 @@ function RouteTree({ location }: { location?: Location }) {
 
 type Phase = 'idle' | 'cover' | 'reveal';
 
-function PageWipe({ phase }: { phase: Phase }) {
+function PageWipe({ phase, label = 'HOME' }: { phase: Phase; label?: string }) {
   return (
     <div className={`page-wipe page-wipe--${phase}`} aria-hidden="true">
       <span className="page-wipe__flow" />
-      <span className="page-wipe__label">SILLY GOOSE</span>
+      <span className="page-wipe__label">{label}</span>
+      <span className="page-wipe__meta">TJ FINOSH ©2026</span>
     </div>
   );
+}
+
+function wipeLabelFor(pathname: string): string {
+  const segment = pathname.split('/').filter(Boolean)[0];
+  const labels: Record<string, string> = {
+    about: 'ABOUT',
+    projects: 'PROJECTS',
+    events: 'EVENTS',
+    research: 'RESEARCH',
+    education: 'EDUCATION',
+    skills: 'SKILLS',
+    contact: 'CONTACT',
+  };
+  return labels[segment ?? ''] ?? 'HOME';
 }
 
 /** Cream liquid wipe: covers the old page, swaps routes, then reveals the new one. */
@@ -83,12 +100,14 @@ function AnimatedRoutes() {
   const location = useLocation();
   const [displayed, setDisplayed] = useState(location);
   const [phase, setPhase] = useState<Phase>('idle');
+  const [wipeLabel, setWipeLabel] = useState(() => wipeLabelFor(location.pathname));
   const timers = useRef<number[]>([]);
 
   useEffect(() => {
     if (location.key === displayed.key) return;
     timers.current.forEach((timer) => window.clearTimeout(timer));
     timers.current = [];
+    setWipeLabel(wipeLabelFor(location.pathname));
     setPhase('cover');
 
     timers.current.push(
@@ -106,7 +125,7 @@ function AnimatedRoutes() {
 
   return (
     <>
-      <PageWipe phase={phase} />
+      <PageWipe phase={phase} label={wipeLabel} />
       <RouteTree location={displayed} />
     </>
   );

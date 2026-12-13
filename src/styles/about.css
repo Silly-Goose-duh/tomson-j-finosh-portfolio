@@ -1,189 +1,99 @@
-/* ============================================================
-   About page — one-frame editorial reading composition
-   Anton display / Poppins UI / Inter body / mono metadata
-   ============================================================ */
-
+/* ============ About — me, in three lines ============ */
 .about-page {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  min-height: 100vh;
   min-height: 100svh;
-  padding-block: calc(var(--header-h) + clamp(1.75rem, 4vh, 3rem)) clamp(2rem, 5vh, 3.5rem);
-  background: var(--ink);
-  justify-content: flex-start;
-  justify-content: safe center;
-}
-
-.about-frame {
-  width: 100%;
-}
-
-/* ---------- Compact header ---------- */
-.about-head {
-  margin-bottom: clamp(2rem, 4.5vh, 3rem);
-}
-
-.about-head__meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.75rem;
-  margin-bottom: clamp(1rem, 2.5vh, 1.75rem);
+  padding-top: calc(var(--header-h) + clamp(1rem, 3vh, 2.5rem));
+  padding-bottom: clamp(1.25rem, 3vh, 2.5rem);
+  background:
+    radial-gradient(90% 60% at 95% 0%, var(--surface-2), transparent 55%),
+    var(--ink);
 }
-
-.about-head__title {
-  display: grid;
-  font-size: clamp(2rem, 4vw, 4.2rem);
-  line-height: 0.98;
-  color: var(--white);
-}
-
-.about-head__title span {
-  display: block;
-}
-
-/* ---------- Identity rail + reading column ---------- */
-.about-body {
-  display: grid;
-  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
-  border-block: 1px solid var(--line);
-  background: var(--surface-1);
-}
-
-.about-rail {
+.about-frame {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.5rem, 4vh, 2.5rem);
-  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 2.5vw, 2rem);
-  border-right: 1px solid var(--line);
-  background: var(--surface-2);
+  width: min(100% - 2 * var(--space-x), 1440px);
+  margin: auto;
 }
 
-.about-rail__accent {
-  display: block;
-  width: 2rem;
-  height: 2px;
+.about-head__meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.about-head__title {
+  margin-top: clamp(0.9rem, 2.5vh, 1.6rem);
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  line-height: 0.85;
+}
+.about-head__title span { display: block; animation: about-line-up 0.9s var(--ease) both; }
+.about-head__title span:nth-child(2) {
+  animation-delay: 0.12s;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--cream);
+}
+@keyframes about-line-up { from { opacity: 0; transform: translateY(2.5rem); } }
+
+.about-lines {
+  margin: clamp(1.5rem, 4vh, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.about-line {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3.5rem);
+  padding: clamp(1.1rem, 3vh, 1.9rem) clamp(0.5rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--line);
+  isolation: isolate;
+  transition: color 0.35s var(--ease);
+}
+.about-line::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--cream);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
 }
-
-.about-rail__facts {
-  display: grid;
-  gap: 1.25rem;
-  margin: 0;
+.about-line:hover { color: var(--ink); }
+.about-line:hover::before { transform: scaleY(1); }
+.about-line__num {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--cream-dim);
+  transition: color 0.35s var(--ease), -webkit-text-stroke-color 0.35s var(--ease);
 }
-
-.about-rail__fact {
-  display: grid;
-  gap: 0.3rem;
-}
-
-.about-rail__fact dt {
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.about-rail__fact dd {
-  margin: 0;
-  color: var(--text);
-  font-family: var(--ui);
-  font-size: clamp(0.8rem, 1.15vw, 0.95rem);
-  font-weight: 500;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.about-rail__tagline {
-  max-width: 22ch;
-  margin: auto 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line-soft);
-  color: var(--cream-dim);
-  font-family: var(--body);
-  font-size: 0.8rem;
-  line-height: 1.6;
-}
-
-.about-prose {
-  display: grid;
-  align-content: center;
-  gap: clamp(1rem, 2.2vh, 1.5rem);
-  padding: clamp(1.5rem, 3.5vw, 3rem) clamp(1.5rem, 4vw, 3.5rem);
-}
-
-.about-prose__p {
+.about-line:hover .about-line__num { color: var(--ink); -webkit-text-stroke-color: var(--ink); }
+.about-line__text {
   max-width: 62ch;
   margin: 0;
-  color: rgba(236, 234, 217, 0.86);
-  font-family: var(--body);
-  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
-  line-height: 1.7;
+  font-family: var(--ui);
+  font-size: clamp(1.05rem, 2vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.45;
 }
+.about-line:hover .about-line__text { color: var(--ink); }
 
-.about-prose__p:first-child {
-  color: var(--white);
-  font-size: clamp(1.02rem, 1.35vw, 1.2rem);
-  line-height: 1.6;
+.about-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  margin-top: clamp(1.25rem, 3.5vh, 2.5rem);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
+.about-foot [aria-hidden='true'] { color: var(--cream-dim); }
+.about-foot__tagline { margin-left: auto; color: var(--cream); }
 
-/* ---------- Compact / mobile ---------- */
-@media (max-width: 900px) {
-  .about-body {
-    grid-template-columns: 1fr;
-  }
-
-  .about-rail {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem 1.5rem;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .about-rail__accent,
-  .about-rail__tagline {
-    grid-column: 1 / -1;
-  }
-
-  .about-rail__tagline {
-    max-width: 46ch;
-    margin: 0;
-  }
-
-  .about-prose {
-    padding: 1.75rem 1.5rem;
-  }
-}
-
-@media (max-width: 560px) {
-  .about-page {
-    padding-block: calc(var(--header-h) + 1.5rem) 2rem;
-  }
-
-  .about-head__title {
-    font-size: clamp(2rem, 9vw, 3rem);
-  }
-
-  .about-rail {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    padding: 1.25rem;
-  }
-
-  .about-rail__facts {
-    gap: 0.85rem;
-  }
-
-  .about-prose {
-    gap: 1rem;
-    padding: 1.5rem 1.25rem;
-  }
-
-  .about-prose__p,
-  .about-prose__p:first-child {
-    font-size: 0.96rem;
-    line-height: 1.62;
-  }
+@media (max-width: 760px) {
+  .about-line { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .about-head__title { font-size: clamp(2.6rem, 13vw, 4.5rem); }
+  .about-foot__tagline { margin-left: 0; width: 100%; }
 }

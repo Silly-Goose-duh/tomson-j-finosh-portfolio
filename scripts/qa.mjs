@@ -47,6 +47,7 @@ for (const route of routes) {
 }
 await mobile.goto(base, { waitUntil: 'networkidle' });
 await mobile.locator('.menu-toggle').click();
+await mobile.locator('.primary-nav--open').waitFor({ timeout: 4000 }).catch(() => {});
 const menuVisible = await mobile.locator('.primary-nav').evaluate((el) => getComputedStyle(el).visibility === 'visible');
 if (!menuVisible) errors.push('mobile menu did not open');
 await mobile.locator('.primary-nav__link[href="/about"]').click();

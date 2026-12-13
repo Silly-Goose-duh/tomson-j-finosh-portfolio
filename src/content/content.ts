@@ -56,7 +56,7 @@ export const content: SiteContent = {
     shortName: 'Tomson',
     alias: 'Silly Goose',
     title: 'Brand Engineer',
-    tagline: 'Engineering the system. Building the thing. Telling the story.',
+    tagline: 'Build it. Brand it. Ship it.',
     pitch:
       'I work where brand, product and people meet — building platforms, writing the story and bringing the room together.',
     location: 'Trivandrum, Kerala',
@@ -83,10 +83,10 @@ export const content: SiteContent = {
       name: 'TOMSON J. FINOSH',
       role: 'BRAND ENGINEER',
       statement:
-        'A CS engineer from TVM, Kerala — delusional enough to think outside the box, disciplined enough to make it happen.',
+        'Delusional enough to think outside the box. Disciplined enough to ship it.',
       description:
-        'For three years I’ve been a builder, brand engineer, entrepreneur, innovator, strategist, content creator and developer. A jack of all trades and master of none.',
-      primary: { label: 'Explore the work', href: '/projects', kind: 'internal' },
+        'Three years across code, brands and rooms. Jack of all trades — master of none.',
+      primary: { label: 'See the work', href: '/projects', kind: 'internal' },
       secondary: { label: 'About me', href: '/about', kind: 'internal' },
       visualLabel: 'PORTRAIT / IDENTITY',
       visualCaption: 'Tomson J. Finosh — Brand Engineer · Trivandrum, Kerala',
@@ -139,13 +139,13 @@ export const content: SiteContent = {
   about: {
     index: '02 / ABOUT',
     eyebrow: 'THE PERSON BEHIND THE WORK',
-    heading: 'ONE PERSON.\nTHREE PRACTICES.',
+    heading: 'ME IN\n3 LINES.',
     lead:
-      'I’m Tomson J. Finosh — a brand engineer in Trivandrum, studying computer science and working where technology, storytelling and community meet.',
+      'Tomson J. Finosh — brand engineer, CS student, Trivandrum.',
     narrative: [
-      'I’m Tomson J. Finosh — a CS engineer from Trivandrum who has spent the last three years moving between engineering, brand and people. I build software, write the story around it, and bring the room together.',
-      'At Inspira Marian IEDC I’ve led marketing and branding since 2023 — driving 300+ registrations at the latest event. I lead the college media team, mentor 20 students in brand engineering at Lumen Space, and helped organise a statewide challenge that reached 12,000+ people.',
-      'On the engineering side, I built MakeYourPass, NyāyaAI and NeuroAd. A jack of all trades and master of none — the kind who ships anyway.',
+      'CS engineer from Trivandrum. I build the software, tell its story, and bring the room together.',
+      'Marketing & branding lead at Inspira Marian IEDC since 2023. 300+ registrations. 7 sponsors. 12,000+ reached statewide.',
+      'MakeYourPass. NyāyaAI. NeuroAd. Jack of all trades, master of none — ships anyway.',
     ],
     dimensions: [
       { title: 'Engineering', body: 'Software, systems thinking and research — grounded in computer science and shipped in public.' },
@@ -485,7 +485,7 @@ export const content: SiteContent = {
     eyebrow: 'QUESTIONS WORTH WORKING ON',
     heading: 'IDEAS IN\nPROGRESS.',
     lead:
-      'Two lines of investigation that come straight out of the work: how people get hired, and how a brand actually works as a system.',
+      'How brands actually work. How people actually get hired.',
     works: [
       {
         id: 'brand-engineering-framework',
@@ -545,8 +545,7 @@ export const content: SiteContent = {
     index: '07 / SKILLS',
     eyebrow: 'WHAT I ACTUALLY USE',
     heading: 'TOOLS,\nNOT TROPHIES.',
-    lead:
-      'Capabilities grouped the way the work actually happens: marketing, communication, creative practice, events and engineering.',
+    lead: 'What I actually use, day to day.',
     categories: [
       {
         id: 'marketing',
@@ -593,7 +592,7 @@ export const content: SiteContent = {
     index: '08 / CONTACT',
     eyebrow: 'THE NEXT CHAPTER',
     heading: 'LET’S MAKE\nSOMETHING\nMATTER.',
-    lead: 'A project, an event, a research question or a strange little idea — tell me what you’re thinking.',
+    lead: 'A project, an event, an idea. Say hello.',
     channels: [
       { label: 'Email', href: 'mailto:tjj5279@gmail.com', value: 'tjj5279@gmail.com', kind: 'email' },
       { label: 'Phone', href: 'tel:+919895329319', value: '+91 9895329319', kind: 'phone' },

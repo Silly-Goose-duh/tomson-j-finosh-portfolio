@@ -30,8 +30,8 @@
 }
 .edu-head__title {
   margin: 0;
-  font-size: clamp(1.9rem, 4vw, 3.8rem);
-  line-height: 1;
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  line-height: 0.95;
   color: var(--cream);
 }
 .edu-head__lead {
@@ -48,6 +48,8 @@
   max-width: 100%;
   margin-top: clamp(1rem, 2.5vh, 1.75rem);
   border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
   background: var(--surface-1);
 }
 .edu-tab {
@@ -129,7 +131,7 @@
   grid-template-columns: var(--edu-node) minmax(7rem, 0.4fr) minmax(0, 1fr) auto;
   gap: clamp(0.75rem, 2vw, 2rem);
   align-items: center;
-  padding: clamp(0.9rem, 1.8vh, 1.4rem) 0;
+  padding: clamp(1.3rem, 2.8vh, 2rem) 0;
   border-top: 1px solid var(--line-soft);
 }
 .edu-row:first-child { border-top: 0; }
@@ -143,11 +145,15 @@
 }
 .edu-row:first-child .edu-row__node { background: var(--cream); }
 .edu-row__period {
-  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
   line-height: 0.9;
-  color: var(--cream);
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--cream);
   white-space: nowrap;
+  transition: color 0.35s var(--ease);
 }
+.edu-row:hover .edu-row__period { color: var(--cream); }
+.edu-row__title { transition: transform 0.35s var(--ease); }
 .edu-row__period time { font: inherit; }
 .edu-row__period .sr-only {
   font-family: var(--body);
@@ -185,7 +191,7 @@
   grid-template-columns: 2.5rem minmax(0, 1fr) auto;
   gap: clamp(0.75rem, 2vw, 2rem);
   align-items: baseline;
-  padding: clamp(0.95rem, 2vh, 1.4rem) 0;
+  padding: clamp(1.3rem, 2.8vh, 2rem) 0;
   border-bottom: 1px solid var(--line-soft);
 }
 .edu-cert:last-child { border-bottom: 0; }
@@ -196,10 +202,14 @@
 }
 .edu-cert__name {
   color: var(--text);
-  font-family: var(--ui);
-  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
-  font-weight: 500;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  transition: transform 0.35s var(--ease), color 0.25s var(--ease);
 }
+.edu-cert:hover .edu-cert__name { transform: translateX(0.4rem); color: var(--cream); }
 .edu-cert .edu-cert__issuer { justify-self: end; color: var(--cream); }
 
 /* ---- Tiny footnote, visible in both tabs ---- */

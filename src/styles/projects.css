@@ -11,10 +11,12 @@
 
 .projects-frame {
   display: flex;
-  flex: 1;
+  flex: 0 0 auto;
   flex-direction: column;
   gap: clamp(1rem, 2.5vh, 2rem);
   min-height: 0;
+  width: min(100% - 2 * var(--space-x), 1440px);
+  margin-inline: auto;
 }
 
 /* ---------- Small header — no giant page intro ---------- */
@@ -31,7 +33,7 @@
 }
 .projects-frame__title {
   color: var(--cream);
-  font-size: clamp(1.8rem, 3.5vw, 3.4rem);
+  font-size: clamp(2.4rem, 4.5vw, 4.2rem);
   line-height: 0.9;
 }
 .projects-frame__prompt {
@@ -82,10 +84,25 @@
 }
 .panel-card:hover,
 .panel-card:focus-visible {
-  border-color: var(--cream-dim);
+  border-color: var(--cream);
   background: radial-gradient(circle at 32% 26%, var(--surface-4), var(--surface-2) 66%);
-  transform: translateY(-0.4rem);
+  transform: translateY(-0.6rem) scale(1.02);
 }
+.panel-card::after {
+  content: '';
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  border: 1px dashed transparent;
+  pointer-events: none;
+  transition: border-color 0.4s var(--ease);
+}
+.panel-card:hover::after,
+.panel-card:focus-visible::after {
+  border-color: rgba(227, 224, 180, 0.45);
+  animation: panel-ring-spin 26s linear infinite;
+}
+@keyframes panel-ring-spin { to { transform: rotate(360deg); } }
 
 .panel-card__wash {
   position: absolute;
@@ -131,8 +148,8 @@
 .panel-card__title {
   max-width: 100%;
   color: var(--cream);
-  font-size: clamp(1.3rem, 2.3vw, 2.35rem);
-  line-height: 0.9;
+  font-size: clamp(1.7rem, 3vw, 2.9rem);
+  line-height: 0.88;
   overflow-wrap: break-word;
 }
 .panel-card__discipline {
@@ -610,3 +627,30 @@
   .panel-card__summary { font-size: 0.72rem; }
   .archive-strip__link { font-size: 0.68rem; }
 }
+
+/* ---------- Award pass: expanded detail as an inverted cream sheet ---------- */
+.panel-detail {
+  background: radial-gradient(circle at 10% 0%, rgba(5, 5, 5, 0.1), transparent 46%), var(--cream);
+  color: var(--ink);
+  border-color: rgba(5, 5, 5, 0.3);
+}
+.panel-detail .meta-tag { color: #6b6845; }
+.panel-detail__title { color: var(--ink); font-size: clamp(2rem, 4vw, 3.6rem); }
+.panel-detail__summary { color: #3d3b28; }
+.panel-detail__copy p { color: #4a4836; }
+.panel-detail__label, .panel-detail__facts dt { color: #6b6845; }
+.panel-detail__facts dl > div { border-top-color: rgba(5, 5, 5, 0.18); }
+.panel-detail__facts dd { color: var(--ink); }
+.panel-detail__facts li { color: #4a4836; }
+.panel-detail .project-tags span { border-color: rgba(5, 5, 5, 0.3); color: #3d3b28; }
+.panel-detail__arch p { color: #4a4836; }
+.panel-detail__nodes li { border-color: rgba(5, 5, 5, 0.3); background: rgba(5, 5, 5, 0.06); color: var(--ink); }
+.panel-detail__nodes li + li::before { color: #6b6845; }
+.panel-detail__note { border-left-color: #8a875f; color: #4a4836; }
+.panel-detail__links { border-top-color: rgba(5, 5, 5, 0.2); }
+.panel-detail__links a { color: #4a4836; border-bottom-color: rgba(5, 5, 5, 0.3); }
+.panel-detail__links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.panel-detail__links .panel-detail__case { color: var(--ink); border-bottom-color: var(--ink); }
+.panel-detail__close { border-color: rgba(5, 5, 5, 0.35); color: var(--ink); background: transparent; }
+.panel-detail__close:hover { border-color: var(--ink); background: rgba(5, 5, 5, 0.08); }
+.panel-card__signature { color: transparent; -webkit-text-stroke: 1px var(--cream); }

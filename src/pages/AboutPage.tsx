@@ -22,32 +22,25 @@ export default function AboutPage() {
           </h1>
         </header>
 
-        <div className="about-body">
-          <aside className="about-rail" aria-label="Identity">
-            <span className="about-rail__accent" aria-hidden="true" />
-            <dl className="about-rail__facts">
-              <div className="about-rail__fact">
-                <dt>Name</dt>
-                <dd>{identity.name}</dd>
-              </div>
-              <div className="about-rail__fact">
-                <dt>Role</dt>
-                <dd>{identity.title}</dd>
-              </div>
-              <div className="about-rail__fact">
-                <dt>Based in</dt>
-                <dd>{identity.location}</dd>
-              </div>
-            </dl>
-            <p className="about-rail__tagline">{identity.tagline}</p>
-          </aside>
+        <ol className="about-lines">
+          {about.narrative.map((line, index) => (
+            <li className="about-line" key={index}>
+              <span className="about-line__num" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <p className="about-line__text">{line}</p>
+            </li>
+          ))}
+        </ol>
 
-          <div className="about-prose">
-            {about.narrative.map((paragraph, index) => (
-              <p className="about-prose__p" key={index}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
+        <footer className="about-foot">
+          <span>{identity.name}</span>
+          <span aria-hidden="true">✦</span>
+          <span>{identity.title}</span>
+          <span aria-hidden="true">✦</span>
+          <span>{identity.location}</span>
+          <span className="about-foot__tagline">{identity.tagline}</span>
+        </footer>
       </div>
     </div>
   );

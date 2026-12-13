@@ -25,15 +25,15 @@
 }
 .pd__title {
   max-width: 100%;
-  font-size: clamp(2rem, 4vw, 4rem);
-  line-height: 0.95;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  line-height: 0.9;
   color: var(--cream);
   overflow-wrap: anywhere;
 }
 
 .pd__accent {
   flex: 0 0 auto;
-  width: clamp(4.75rem, 10vw, 8.5rem);
+  width: clamp(6rem, 12vw, 10rem);
   margin: 0;
 }
 .pd__accent-caption {
@@ -54,8 +54,11 @@
   aspect-ratio: 1 / 1;
   overflow: hidden;
   border: 1px solid var(--line);
+  border-radius: 50%;
   background: var(--surface-1);
+  animation: pd-visual-spin 40s linear infinite;
 }
+@keyframes pd-visual-spin { to { transform: rotate(360deg); } }
 .pd-visual::before {
   content: '';
   position: absolute;

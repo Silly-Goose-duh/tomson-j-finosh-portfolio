@@ -88,6 +88,21 @@ Updated continuously. `[x]` = done with evidence, `[~]` = in progress, `[ ]` = p
 - [~] Push of the simplification commit `809a5dd` — initially failed (GitHub unreachable); later succeeded. `main` was pushed, and `master` was force-updated to the same tip (`1e6eeb1`) so the production branch carries the latest build.
 - [ ] Verify live site after push: `/` shows the new one-frame hero; `/about`, `/projects`, etc. load the SPA shell and render the correct page client-side; no 404s. (As of Dec 13 the live domain still served the old prerendered build: `/about` → 404, old `portrait-cutout.png` still present. Vercel reported deployments completing for commits `ed78995`…`547a50b`, but the production alias has not switched. Likely the Vercel project's production branch/alias setting is wrong; check the project in the Vercel dashboard or log in with `npx vercel login` to use the CLI.)
 
+## Award redesign (Dec 13)
+- [x] Rollback checkpoint committed before redesigning: tag `rollback-2026-12-13-pre-award-redesign` at `ab643e7`, pushed to origin. Roll back with `git revert <redesign-commit>` or `git reset --hard rollback-2026-12-13-pre-award-redesign`.
+- [x] Copy trimmed across the site (hero statement/description, About narrative to three one-liners, Research/Skills/Contact leads shortened); no facts changed.
+- [x] Home reborn as a poster: giant solid+outline name layered around the portrait, rotating SVG badge, mouse parallax, vertical rail, pill CTAs, marquee strip, animated grain.
+- [x] Intro loader rebuilt: staggered name reveal, eased 0–100% counter, outline percentage.
+- [x] Route wipe now shows the destination page label (ABOUT / PROJECTS / …) instead of a static word.
+- [x] Blend-mode trailing cursor (desktop pointers only; touch/reduced-motion unaffected).
+- [x] Header restyled: gradient-to-transparent bar, pill navigation with filled active state, spinning brand mark on hover.
+- [x] About rebuilt as three oversized numbered lines with cream hover inversion.
+- [x] Skills rebuilt as five capability rows (descriptions removed).
+- [x] Contact rebuilt with stacked display heading, giant email, cream-sweep channel rows.
+- [x] Events/Education/Research/Projects/detail polished: outline numerals that fill on hover, pill tabs, spinning dashed panel rings, cream inverted project-detail sheet, rotating circular case-study visual.
+- [x] Fixed Projects frame running edge-to-edge (flex-grow bug) — content now inset like every other page.
+- [x] Rebuild + full QA green: build, 11 routes, axe, spacing check, transition check (cover→reveal→idle), interaction check, mobile menu (QA wait hardened).
+
 ## Notes
 - The model could not read PDF input; resume text was extracted programmatically and is preserved verbatim in `reports/resume-extracted.txt`.
 - Instagram handle is retained from the previous owner-supplied portfolio (not listed on the resume) — remove in `src/content/content.ts` if undesired.

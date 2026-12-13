@@ -17,16 +17,14 @@ export default function SkillsPage() {
             <span key={i}>{line}</span>
           ))}
         </h1>
-        <p className="skills-head__lead">{skills.lead}</p>
       </header>
 
-      <section className="capability" aria-label="Capability map">
-        <ol className="capability__grid" data-reveal>
+      <section aria-label="Capability map">
+        <ol className="capability__rows">
           {skills.categories.map((category) => (
-            <li className="capability__item" key={category.id}>
+            <li className="capability__row" key={category.id}>
               <span className="capability__index">{category.index}</span>
               <h2 className="capability__title display-heading">{category.title}</h2>
-              <p className="capability__description">{category.description}</p>
               <ul className="capability__skills" aria-label={`${category.title} skills`}>
                 {category.skills.map((skill) => (
                   <li className="capability__skill" key={skill}>{skill}</li>
@@ -38,16 +36,12 @@ export default function SkillsPage() {
       </section>
 
       <section className="evidence" aria-label={skills.evidenceLabel}>
-        <div className="evidence__row" data-reveal>
-          <div className="evidence__intro">
-            <MetaTag>{skills.evidenceLabel}</MetaTag>
-            <p className="evidence__note">{skills.evidenceNote}</p>
-          </div>
-          <ul className="evidence__tools" aria-label={skills.evidenceLabel}>
-            {skills.evidenceTools.map((tool) => (
-              <li className="evidence__tool" key={tool}>{tool}</li>
-            ))}
-          </ul>
+        <div className="evidence__row">
+          <MetaTag>{skills.evidenceLabel}</MetaTag>
+          <p className="evidence__tools-line">
+            {skills.evidenceTools.join(' · ')}
+          </p>
+          <p className="evidence__note">{skills.evidenceNote}</p>
         </div>
       </section>
     </div>

@@ -24,8 +24,8 @@ export default function ContactPage() {
     resetTimer.current = window.setTimeout(() => setCopyState('idle'), 2400);
   };
 
-  // Flatten the editorial three-line heading into one short line for the frame.
-  const heading = contact.heading.replace(/\s*\n\s*/g, ' ').trim();
+  // Editorial three-line heading, rendered as stacked display lines.
+  const headingLines = contact.heading.split('\n');
 
   const feedback =
     copyState === 'copied'
@@ -42,8 +42,11 @@ export default function ContactPage() {
             <MetaTag>{contact.index}</MetaTag>
             <MetaTag>{contact.eyebrow}</MetaTag>
           </div>
-          <h1 className="contact-frame__title">{heading}</h1>
-          <p className="contact-frame__lead">{contact.lead}</p>
+          <h1 className="contact-frame__title display-heading">
+            {headingLines.map((line, i) => (
+              <span key={i}>{line}</span>
+            ))}
+          </h1>
         </header>
 
         <div className="contact-frame__grid">
