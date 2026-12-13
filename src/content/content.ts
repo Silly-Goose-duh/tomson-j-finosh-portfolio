@@ -83,7 +83,7 @@ export const content: SiteContent = {
       name: 'TOMSON J. FINOSH',
       role: 'BRAND ENGINEER',
       statement:
-        'Delusional enough to think outside the box. Disciplined enough to ship it.',
+        'Delusional enough to think outside the box. Disciplined enough to make it real.',
       description:
         'Three years across code, brands and rooms. Jack of all trades — master of none.',
       primary: { label: 'See the work', href: '/projects', kind: 'internal' },
@@ -144,7 +144,7 @@ export const content: SiteContent = {
       'Tomson J. Finosh — brand engineer, CS student, Trivandrum.',
     narrative: [
       'CS engineer from Trivandrum. I build the software, tell its story, and bring the room together.',
-      'Marketing & branding lead at Inspira Marian IEDC since 2023. 300+ registrations. 7 sponsors. 12,000+ reached statewide.',
+      'Marketing & branding lead at Inspira Marian IEDC since 2023 — campaigns, content and outreach for its events.',
       'MakeYourPass. NyāyaAI. NeuroAd. Jack of all trades, master of none — ships anyway.',
     ],
     dimensions: [

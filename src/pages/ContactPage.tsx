@@ -49,8 +49,7 @@ export default function ContactPage() {
           </h1>
         </header>
 
-        <div className="contact-frame__grid">
-          <section className="contact-direct" aria-label="Direct email contact" data-reveal>
+        <section className="contact-direct" aria-label="Direct email contact" data-reveal>
             <p className="contact-direct__label"><MetaTag>Email</MetaTag></p>
 
             <a className="contact-direct__email" href={`mailto:${email}`}>
@@ -84,7 +83,7 @@ export default function ContactPage() {
             </div>
           </section>
 
-          <section className="contact-channels" aria-label="Contact channels" data-reveal>
+        <section className="contact-channels" aria-label="Contact channels" data-reveal>
             <p className="contact-channels__label"><MetaTag>Channels</MetaTag></p>
             <ul className="contact-channels__list">
               {contact.channels.map((channel) => {
@@ -106,7 +105,6 @@ export default function ContactPage() {
               })}
             </ul>
           </section>
-        </div>
       </div>
     </div>
   );
