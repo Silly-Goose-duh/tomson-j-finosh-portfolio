@@ -116,9 +116,9 @@ function AnimatedRoutes() {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
         document.title = getPageMeta(location.pathname).title;
         setPhase('reveal');
-      }, 430),
+      }, 650),
     );
-    timers.current.push(window.setTimeout(() => setPhase('idle'), 980));
+    timers.current.push(window.setTimeout(() => setPhase('idle'), 1500));
   }, [location, displayed.key]);
 
   useEffect(() => () => timers.current.forEach((timer) => window.clearTimeout(timer)), []);

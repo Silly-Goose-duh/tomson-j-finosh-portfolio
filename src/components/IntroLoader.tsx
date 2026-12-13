@@ -16,7 +16,7 @@ export function IntroLoader() {
     const started = performance.now();
     const tick = window.setInterval(() => {
       const elapsed = performance.now() - started;
-      const progress = Math.min(1, elapsed / 950);
+      const progress = Math.min(1, elapsed / 1400);
       // Ease-out counter: fast start, settles at 100.
       setCount(Math.round((1 - (1 - progress) ** 3) * 100));
       if (progress >= 1) window.clearInterval(tick);
@@ -25,7 +25,7 @@ export function IntroLoader() {
     const timer = window.setTimeout(() => {
       setVisible(false);
       try { sessionStorage.setItem('tjf-intro-seen', '1'); } catch { /* storage may be blocked */ }
-    }, 1700);
+    }, 2100);
 
     return () => {
       window.clearInterval(tick);
